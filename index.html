@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>poym | Art Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8f7f4;
+      color: #1c1c1c;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 4.5rem 1.5rem 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+    }
+    p.subtitle {
+      color: #666;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 2.25rem 0 1rem;
+      flex-wrap: wrap;
+    }
+    .filters button {
+      background: #fff;
+      border: 1px solid #dcdcdc;
+      padding: 0.5rem 1.35rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #333;
+      transition: all 0.2s ease;
+    }
+    .filters button.active, .filters button:hover {
+      background: #1c1c1c;
+      color: #fff;
+      border-color: #1c1c1c;
+    }
+    .gallery {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+    .art-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .art-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    .art-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .art-info {
+      padding: 1.1rem 1.25rem;
+    }
+    .art-info h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .art-info span {
+      font-size: 0.85rem;
+      color: #777;
+    }
+    .hidden {
+      display: none;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: #888;
+      font-size: 0.85rem;
+    }
+    /* Full-Screen Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+    #lightbox img {
+      max-width: 92%;
+      max-height: 82vh;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    #lightbox-caption {
+      color: #eee;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>poym</h1>
+    <p class="subtitle">Paintings &amp; Digital Art</p>
+    <div class="filters">
+      <button class="active" onclick="filterArt('all', this)">All Works</button>
+      <button onclick="filterArt('painting', this)">Paintings</button>
+      <button onclick="filterArt('digital', this)">Digital Art</button>
+    </div>
+  </header>
+
+  <main class="gallery">
+    <!-- ARTWORK 1: Copy from here down to </div> to add more paintings -->
+    <div class="art-card" data-category="painting" onclick="openLightbox('images/painting1.jpg', 'Untitled Study I — Acrylic on Canvas, 2026')">
+      <img src="images/painting1.jpg" alt="Untitled Study I">
+      <div class="art-info">
+        <h3>Untitled Study I</h3>
+        <span>Acrylic on Canvas • 2026</span>
+      </div>
+    </div>
+
+    <!-- ARTWORK 2: Copy from here down to </div> to add more digital art -->
+    <div class="art-card" data-category="digital" onclick="openLightbox('images/digital1.jpg', 'Chromatic Drift — Digital Illustration, 2026')">
+      <img src="images/digital1.jpg" alt="Chromatic Drift">
+      <div class="art-info">
+        <h3>Chromatic Drift</h3>
+        <span>Digital Illustration • 2026</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 poym. All rights reserved.
+  </footer>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Expanded artwork">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script>
+    function filterArt(category, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.art-card').forEach(card => {
+        card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+      });
+    }
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>
